@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Test - Revenue Leakage Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .loading { background: #fff3cd; color: #856404; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 Revenue Leakage Detection System Test</h1>
+    
+    <div class="test-card">
+        <h3>Backend Connection Test</h3>
+        <button onclick="testBackend()">Test Backend</button>
+        <span id="backendStatus" class="status loading">Not tested</span>
+        <div id="backendResult" class="result" style="display: none;"></div>
+    </div>
+    
+    <div class="test-card">
+        <h3>Dashboard Stats Test</h3>
+        <button onclick="testDashboardStats()">Test Dashboard Stats</button>
+        <span id="statsStatus" class="status loading">Not tested</span>
+        <div id="statsResult" class="result" style="display: none;"></div>
+    </div>
+    
+    <div class="test-card">
+        <h3>Detection System Test</h3>
+        <button onclick="testDetection()">Run Detection</button>
+        <span id="detectionStatus" class="status loading">Not tested</span>
+        <div id="detectionResult" class="result" style="display: none;"></div>
+    </div>
+    
+    <div class="test-card">
+        <h3>AI Explanation Test</h3>
+        <button onclick="testAI()">Test AI Explanation</button>
+        <span id="aiStatus" class="status loading">Not tested</span>
+        <div id="aiResult" class="result" style="display: none;"></div>
+    </div>
+    
+    <div class="test-card">
+        <h3>Dataset Upload Test</h3>
+        <button onclick="testDatasetTemplate()">Test Template Download</button>
+        <span id="templateStatus" class="status loading">Not tested</span>
+        <div id="templateResult" class="result" style="display: none;"></div>
+    </div>
+    
+    <div class="test-card">
+        <h3>Frontend Pages Test</h3>
+        <button onclick="window.open('http://localhost:8080/dashboard.html', '_blank')">Open Dashboard</button>
+        <button onclick="window.open('http://localhost:8080/transactions.html', '_blank')">Open Transactions</button>
+        <button onclick="window.open('http://localhost:8080/alerts.html', '_blank')">Open Alerts</button>
+        <button onclick="window.open('http://localhost:8080/customers.html', '_blank')">Open Customers</button>
+        <button onclick="window.open('http://localhost:8080/ai-insights.html', '_blank')">Open AI Insights</button>
+        <button onclick="window.open('http://localhost:8080/dataset.html', '_blank')">Open Dataset Upload</button>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+        
+        async function testBackend() {
+            const status = document.getElementById('backendStatus');
+            const result = document.getElementById('backendResult');
+            
+            status.textContent = 'Testing...';
+            status.className = 'status loading';
+            
+            try {
+                const response = await fetch(`${API_URL}/`);
+                const data = await response.json();
+                
+                status.textContent = 'SUCCESS';
+                status.className = 'status success';
+                result.textContent = JSON.stringify(data, null, 2);
+                result.style.display = 'block';
+            } catch (error) {
+                status.textContent = 'ERROR';
+                status.className = 'status error';
+                result.textContent = `Error: ${error.message}`;
+                result.style.display = 'block';
+            }
+        }
+        
+        async function testDashboardStats() {
+            const status = document.getElementById('statsStatus');
+            const result = document.getElementById('statsResult');
+            
+            status.textContent = 'Testing...';
+            status.className = 'status loading';
+            
+            try {
+                const response = await fetch(`${API_URL}/dashboard-stats`);
+                const data = await response.json();
+                
+                status.textContent = 'SUCCESS';
+                status.className = 'status success';
+                result.textContent = JSON.stringify(data, null, 2);
+                result.style.display = 'block';
+            } catch (error) {
+                status.textContent = 'ERROR';
+                status.className = 'status error';
+                result.textContent = `Error: ${error.message}`;
+                result.style.display = 'block';
+            }
+        }
+        
+        async function testDetection() {
+            const status = document.getElementById('detectionStatus');
+            const result = document.getElementById('detectionResult');
+            
+            status.textContent = 'Running...';
+            status.className = 'status loading';
+            
+            try {
+                // First train model
+                await fetch(`${API_URL}/train-model`, { method: 'POST' });
+                
+                // Then run detection
+                const response = await fetch(`${API_URL}/detect-leakage`, { method: 'POST' });
+                const data = await response.json();
+                
+                status.textContent = 'SUCCESS';
+                status.className = 'status success';
+                result.textContent = JSON.stringify(data, null, 2);
+                result.style.display = 'block';
+            } catch (error) {
+                status.textContent = 'ERROR';
+                status.className = 'status error';
+                result.textContent = `Error: ${error.message}`;
+                result.style.display = 'block';
+            }
+        }
+        
+        async function testAI() {
+            const status = document.getElementById('aiStatus');
+            const result = document.getElementById('aiResult');
+            
+            status.textContent = 'Testing...';
+            status.className = 'status loading';
+            
+            try {
+                const response = await fetch(`${API_URL}/ai-explanation`);
+                const data = await response.json();
+                
+                status.textContent = 'SUCCESS';
+                status.className = 'status success';
+                result.textContent = JSON.stringify(data, null, 2);
+                result.style.display = 'block';
+            } catch (error) {
+                status.textContent = 'ERROR';
+                status.className = 'status error';
+                result.textContent = `Error: ${error.message}`;
+                result.style.display = 'block';
+            }
+        }
+        
+        async function testDatasetTemplate() {
+            const status = document.getElementById('templateStatus');
+            const result = document.getElementById('templateResult');
+            
+            status.textContent = 'Testing...';
+            status.className = 'status loading';
+            
+            try {
+                const response = await fetch(`${API_URL}/dataset-template`);
+                const data = await response.json();
+                
+                status.textContent = 'SUCCESS';
+                status.className = 'status success';
+                result.textContent = JSON.stringify(data, null, 2);
+                result.style.display = 'block';
+            } catch (error) {
+                status.textContent = 'ERROR';
+                status.className = 'status error';
+                result.textContent = `Error: ${error.message}`;
+                result.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

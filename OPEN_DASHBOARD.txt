@@ -1,0 +1,51 @@
+========================================
+  HOW TO OPEN THE DASHBOARD
+========================================
+
+METHOD 1: File Explorer (EASIEST)
+----------------------------------
+1. Open File Explorer (Windows + E)
+2. Navigate to this folder:
+   Revenue Leakage Detection System project\frontend
+3. Double-click: index.html
+
+METHOD 2: Direct Path
+---------------------
+Copy and paste this in your browser address bar:
+
+file:///C:/Users/prade/OneDrive/Desktop/Revenue Leakage Detection System project/frontend/index.html
+
+METHOD 3: Right-click
+---------------------
+1. Go to the "frontend" folder
+2. Right-click on "index.html"
+3. Select "Open with" → Your browser (Chrome/Edge/Firefox)
+
+========================================
+  BACKEND STATUS
+========================================
+
+✅ Backend is RUNNING on: http://localhost:8000
+✅ Database is ready with sample data
+✅ All systems operational
+
+========================================
+  WHAT TO DO AFTER OPENING
+========================================
+
+1. Click "Train ML Model" button
+2. Click "Run Detection" button  
+3. Click "AI Insights" button
+4. Explore the beautiful dashboard!
+
+========================================
+  KEYBOARD SHORTCUTS
+========================================
+
+Ctrl + R  = Refresh dashboard
+Ctrl + D  = Run detection
+F12       = Open developer console
+
+========================================
+
+Enjoy your professional dashboard! 🎉

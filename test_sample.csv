@@ -1,0 +1,6 @@
+customer_name,amount,payment_status,discount,transaction_date
+John Smith,1500.00,paid,5.0,2024-01-15T10:30:00
+Jane Doe,2300.50,pending,15.0,2024-01-16T14:20:00
+Bob Johnson,850.00,unpaid,0.0,2024-01-17T09:15:00
+Alice Brown,4200.00,paid,25.0,2024-01-18T16:45:00
+Charlie Wilson,1200.00,pending,10.0,2024-01-19T11:30:00

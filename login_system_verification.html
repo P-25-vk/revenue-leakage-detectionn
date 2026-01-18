@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login System Verification</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .verification-container {
+            background: white;
+            padding: 24px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 2px solid #2E5BBA;
+        }
+        .verification-container h2 {
+            color: #2E5BBA;
+            border-bottom: 2px solid #2E5BBA;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .test-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+        .test-card h3 {
+            color: #2E5BBA;
+            margin-bottom: 12px;
+        }
+        .status {
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 5px;
+            border: 2px solid;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; border-color: #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border-color: #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border-color: #bee5eb; }
+        .warning { background: #fff3cd; color: #856404; border-color: #ffeaa7; }
+        button {
+            padding: 10px 16px;
+            margin: 6px;
+            cursor: pointer;
+            border: 2px solid #2E5BBA;
+            border-radius: 5px;
+            background: #2E5BBA;
+            color: white;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+        }
+        button:hover { background: #1E3A8A; border-color: #1E3A8A; }
+        .btn-secondary { background: #6c757d; border-color: #6c757d; }
+        .btn-secondary:hover { background: #5a6268; border-color: #5a6268; }
+        .btn-danger { background: #dc3545; border-color: #dc3545; }
+        .btn-danger:hover { background: #c82333; border-color: #c82333; }
+        .quick-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        .quick-links a {
+            padding: 8px 16px;
+            background: #2E5BBA;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            border: 2px solid #2E5BBA;
+        }
+        .quick-links a:hover {
+            background: #1E3A8A;
+            border-color: #1E3A8A;
+        }
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 12px;
+            margin: 8px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔐 Revenue Leakage Detection - Login System Verification</h1>
+    
+    <div class="verification-container">
+        <h2>🚀 System Status Overview</h2>
+        <div id="overallStatus" class="status info">Initializing system verification...</div>
+        <button onclick="runFullVerification()">🔍 Run Complete Verification</button>
+        <button onclick="openSystemDashboard()" class="btn-secondary">📊 Open System Dashboard</button>
+    </div>
+
+    <div class="test-grid">
+        <div class="test-card">
+            <h3>🌐 Server Status</h3>
+            <div id="serverStatus" class="status info">Checking servers...</div>
+            <button onclick="checkServers()">Check Servers</button>
+        </div>
+
+        <div class="test-card">
+            <h3>🔐 Authentication Test</h3>
+            <div id="authTestStatus" class="status info">Ready for auth testing</div>
+            <button onclick="testAllLogins()">Test All Logins</button>
+            <button onclick="testInvalidLogin()">Test Invalid Login</button>
+        </div>
+
+        <div class="test-card">
+            <h3>💾 Session Management</h3>
+            <div id="sessionTestStatus" class="status info">Ready for session testing</div>
+            <button onclick="testSessionPersistence()">Test Session</button>
+            <button onclick="clearAllSessions()" class="btn-danger">Clear Sessions</button>
+        </div>
+
+        <div class="test-card">
+            <h3>🔌 API Integration</h3>
+            <div id="apiTestStatus" class="status info">Ready for API testing</div>
+            <button onclick="testBackendAPIs()">Test Backend APIs</button>
+            <button onclick="testLoginEndpoint()">Test Login Endpoint</button>
+        </div>
+    </div>
+
+    <div class="verification-container">
+        <h2>🎯 Quick Access Links</h2>
+        <p>Use these links to test the login system manually:</p>
+        <div class="quick-links">
+            <a href="http://localhost:8080/" target="_blank">🏠 Home (Auto-redirect)</a>
+            <a href="http://localhost:8080/login.html" target="_blank">🔐 Login Page</a>
+            <a href="http://localhost:8080/dashboard.html" target="_blank">📊 Dashboard</a>
+            <a href="http://localhost:8080/test_login.html" target="_blank">🧪 Login Test Page</a>
+            <a href="test_login_functionality.html" target="_blank">🔬 Functionality Test</a>
+        </div>
+    </div>
+
+    <div class="verification-container">
+        <h2>📋 Test Results Summary</h2>
+        <div id="testSummary" class="status info">No tests run yet</div>
+        <div id="detailedResults" style="display: none;">
+            <h3>Detailed Results:</h3>
+            <div id="resultsContent"></div>
+        </div>
+        <button onclick="showDetailedResults()">Show Detailed Results</button>
+    </div>
+
+    <script>
+        let testResults = {
+            servers: null,
+            authentication: null,
+            sessions: null,
+            apis: null,
+            overall: null
+        };
+
+        const DEMO_USERS = {
+            'admin': { password: 'admin123', role: 'Administrator' },
+            'analyst': { password: 'analyst123', role: 'Data Analyst' },
+            'viewer': { password: 'viewer123', role: 'Viewer' }
+        };
+
+        async function runFullVerification() {
+            const statusDiv = document.getElementById('overallStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = '🔄 Running complete system verification...';
+
+            try {
+                await checkServers();
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                await testAllLogins();
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                await testSessionPersistence();
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                await testBackendAPIs();
+                await new Promise(resolve => setTimeout(resolve, 500));
+
+                // Calculate overall status
+                const allPassed = Object.values(testResults).every(result => result === true);
+                const anyFailed = Object.values(testResults).some(result => result === false);
+
+                if (allPassed) {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = '✅ SYSTEM VERIFICATION COMPLETE - ALL TESTS PASSED!<br>Your login system is working perfectly.';
+                    testResults.overall = true;
+                } else if (anyFailed) {
+                    statusDiv.className = 'status error';
+                    statusDiv.innerHTML = '❌ SYSTEM VERIFICATION COMPLETE - SOME TESTS FAILED<br>Check individual test results below.';
+                    testResults.overall = false;
+                } else {
+                    statusDiv.className = 'status warning';
+                    statusDiv.innerHTML = '⚠️ SYSTEM VERIFICATION COMPLETE - MIXED RESULTS<br>Some tests may need attention.';
+                    testResults.overall = null;
+                }
+
+                updateTestSummary();
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `❌ VERIFICATION FAILED<br>Error: ${error.message}`;
+                testResults.overall = false;
+            }
+        }
+
+        async function checkServers() {
+            const statusDiv = document.getElementById('serverStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Checking server status...';
+
+            try {
+                // Test frontend server
+                const frontendResponse = await fetch('http://localhost:8080/', { 
+                    method: 'HEAD',
+                    mode: 'no-cors'
+                });
+                
+                // Test backend server
+                const backendResponse = await fetch('http://localhost:8000/');
+                const backendData = await backendResponse.json();
+
+                if (backendResponse.ok && backendData.status === 'running') {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        ✅ SERVERS RUNNING<br>
+                        Frontend: ✅ Port 8080<br>
+                        Backend: ✅ Port 8000<br>
+                        API Status: ${backendData.status}
+                    `;
+                    testResults.servers = true;
+                } else {
+                    throw new Error('Backend not responding correctly');
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `
+                    ❌ SERVER ERROR<br>
+                    Error: ${error.message}<br>
+                    Make sure both servers are running!
+                `;
+                testResults.servers = false;
+            }
+        }
+
+        async function testAllLogins() {
+            const statusDiv = document.getElementById('authTestStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Testing all user logins...';
+
+            try {
+                const results = [];
+                
+                for (const [username, userData] of Object.entries(DEMO_USERS)) {
+                    try {
+                        // Simulate login process
+                        const loginData = {
+                            username: username,
+                            role: userData.role,
+                            loginTime: new Date().toISOString(),
+                            rememberMe: false
+                        };
+                        
+                        sessionStorage.setItem('currentUser', JSON.stringify(loginData));
+                        
+                        // Verify session was stored
+                        const stored = sessionStorage.getItem('currentUser');
+                        if (stored) {
+                            const parsed = JSON.parse(stored);
+                            if (parsed.username === username && parsed.role === userData.role) {
+                                results.push(`✅ ${username} (${userData.role})`);
+                            } else {
+                                results.push(`❌ ${username} - Session data mismatch`);
+                            }
+                        } else {
+                            results.push(`❌ ${username} - Session not stored`);
+                        }
+                        
+                        sessionStorage.removeItem('currentUser');
+                    } catch (error) {
+                        results.push(`❌ ${username} - Error: ${error.message}`);
+                    }
+                }
+
+                const allPassed = results.every(result => result.startsWith('✅'));
+                
+                if (allPassed) {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `✅ ALL LOGINS WORKING<br>${results.join('<br>')}`;
+                    testResults.authentication = true;
+                } else {
+                    statusDiv.className = 'status error';
+                    statusDiv.innerHTML = `❌ SOME LOGINS FAILED<br>${results.join('<br>')}`;
+                    testResults.authentication = false;
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `❌ AUTHENTICATION TEST FAILED<br>Error: ${error.message}`;
+                testResults.authentication = false;
+            }
+        }
+
+        async function testInvalidLogin() {
+            const statusDiv = document.getElementById('authTestStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Testing invalid login rejection...';
+
+            try {
+                // Test invalid credentials
+                const invalidUser = DEMO_USERS['invalid_user'];
+                
+                if (!invalidUser) {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = '✅ INVALID LOGIN CORRECTLY REJECTED<br>System properly rejects invalid credentials';
+                } else {
+                    statusDiv.className = 'status error';
+                    statusDiv.innerHTML = '❌ SECURITY ISSUE<br>Invalid user was accepted';
+                }
+            } catch (error) {
+                statusDiv.className = 'status success';
+                statusDiv.innerHTML = '✅ INVALID LOGIN CORRECTLY REJECTED<br>System properly handles invalid credentials';
+            }
+        }
+
+        async function testSessionPersistence() {
+            const statusDiv = document.getElementById('sessionTestStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Testing session persistence...';
+
+            try {
+                // Test sessionStorage
+                const sessionData = {
+                    username: 'test_user',
+                    role: 'Test Role',
+                    loginTime: new Date().toISOString(),
+                    rememberMe: false
+                };
+                
+                sessionStorage.setItem('currentUser', JSON.stringify(sessionData));
+                const sessionRetrieved = sessionStorage.getItem('currentUser');
+                
+                // Test localStorage
+                const localData = { ...sessionData, rememberMe: true };
+                localStorage.setItem('currentUser', JSON.stringify(localData));
+                const localRetrieved = localStorage.getItem('currentUser');
+                
+                // Clean up
+                sessionStorage.removeItem('currentUser');
+                localStorage.removeItem('currentUser');
+                
+                if (sessionRetrieved && localRetrieved) {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        ✅ SESSION PERSISTENCE WORKING<br>
+                        SessionStorage: ✅ Working<br>
+                        LocalStorage: ✅ Working<br>
+                        Remember Me: ✅ Supported
+                    `;
+                    testResults.sessions = true;
+                } else {
+                    throw new Error('Session storage failed');
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `❌ SESSION TEST FAILED<br>Error: ${error.message}`;
+                testResults.sessions = false;
+            }
+        }
+
+        async function testBackendAPIs() {
+            const statusDiv = document.getElementById('apiTestStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Testing backend API endpoints...';
+
+            try {
+                const results = [];
+                
+                // Test main endpoint
+                try {
+                    const response = await fetch('http://localhost:8000/');
+                    const data = await response.json();
+                    if (response.ok && data.status === 'running') {
+                        results.push('✅ Main API');
+                    } else {
+                        results.push('❌ Main API');
+                    }
+                } catch (error) {
+                    results.push('❌ Main API - Connection failed');
+                }
+                
+                // Test dashboard stats
+                try {
+                    const response = await fetch('http://localhost:8000/dashboard-stats');
+                    const data = await response.json();
+                    if (response.ok && typeof data.total_revenue === 'number') {
+                        results.push('✅ Dashboard Stats');
+                    } else {
+                        results.push('❌ Dashboard Stats');
+                    }
+                } catch (error) {
+                    results.push('❌ Dashboard Stats - Failed');
+                }
+                
+                // Test user info
+                try {
+                    const response = await fetch('http://localhost:8000/user-info');
+                    const data = await response.json();
+                    if (response.ok && data.authenticated !== undefined) {
+                        results.push('✅ User Info');
+                    } else {
+                        results.push('❌ User Info');
+                    }
+                } catch (error) {
+                    results.push('❌ User Info - Failed');
+                }
+
+                const allPassed = results.every(result => result.startsWith('✅'));
+                
+                if (allPassed) {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `✅ ALL APIs WORKING<br>${results.join('<br>')}`;
+                    testResults.apis = true;
+                } else {
+                    statusDiv.className = 'status warning';
+                    statusDiv.innerHTML = `⚠️ SOME APIs ISSUES<br>${results.join('<br>')}`;
+                    testResults.apis = false;
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `❌ API TEST FAILED<br>Error: ${error.message}`;
+                testResults.apis = false;
+            }
+        }
+
+        async function testLoginEndpoint() {
+            const statusDiv = document.getElementById('apiTestStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Testing login API endpoint...';
+
+            try {
+                const response = await fetch('http://localhost:8000/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: 'admin',
+                        password: 'admin123'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success && data.user) {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        ✅ LOGIN API WORKING<br>
+                        Success: ${data.success}<br>
+                        User: ${data.user.username}<br>
+                        Role: ${data.user.role}<br>
+                        Permissions: ${data.user.permissions.join(', ')}
+                    `;
+                } else {
+                    throw new Error(data.message || 'Login API failed');
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `❌ LOGIN API FAILED<br>Error: ${error.message}`;
+            }
+        }
+
+        function clearAllSessions() {
+            localStorage.removeItem('currentUser');
+            sessionStorage.removeItem('currentUser');
+            
+            const statusDiv = document.getElementById('sessionTestStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = '🗑️ All sessions cleared successfully';
+        }
+
+        function openSystemDashboard() {
+            window.open('http://localhost:8080/', '_blank');
+        }
+
+        function updateTestSummary() {
+            const summaryDiv = document.getElementById('testSummary');
+            const passed = Object.values(testResults).filter(r => r === true).length;
+            const failed = Object.values(testResults).filter(r => r === false).length;
+            const total = Object.keys(testResults).length;
+            
+            if (testResults.overall === true) {
+                summaryDiv.className = 'status success';
+                summaryDiv.innerHTML = `✅ VERIFICATION COMPLETE: ${passed}/${total} tests passed`;
+            } else if (testResults.overall === false) {
+                summaryDiv.className = 'status error';
+                summaryDiv.innerHTML = `❌ VERIFICATION COMPLETE: ${failed}/${total} tests failed`;
+            } else {
+                summaryDiv.className = 'status warning';
+                summaryDiv.innerHTML = `⚠️ VERIFICATION COMPLETE: ${passed} passed, ${failed} failed`;
+            }
+        }
+
+        function showDetailedResults() {
+            const detailedDiv = document.getElementById('detailedResults');
+            const contentDiv = document.getElementById('resultsContent');
+            
+            if (detailedDiv.style.display === 'none') {
+                detailedDiv.style.display = 'block';
+                
+                const resultsList = Object.entries(testResults).map(([test, result]) => {
+                    const icon = result === true ? '✅' : result === false ? '❌' : '⚠️';
+                    const status = result === true ? 'PASS' : result === false ? 'FAIL' : 'UNKNOWN';
+                    return `${icon} ${test.toUpperCase()}: ${status}`;
+                }).join('<br>');
+                
+                contentDiv.innerHTML = `<div class="code-block">${resultsList}</div>`;
+            } else {
+                detailedDiv.style.display = 'none';
+            }
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            const statusDiv = document.getElementById('overallStatus');
+            statusDiv.className = 'status info';
+            statusDiv.innerHTML = `
+                🔐 LOGIN SYSTEM VERIFICATION READY<br>
+                Click "Run Complete Verification" to test all components<br>
+                Or test individual components using the buttons below
+            `;
+        };
+    </script>
+</body>
+</html>

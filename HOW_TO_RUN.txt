@@ -1,0 +1,141 @@
+========================================
+  HOW TO RUN THE PROJECT
+========================================
+
+✅ GOOD NEWS: Backend is ALREADY RUNNING!
+   URL: http://localhost:8000
+
+========================================
+  STEP 1: OPEN DASHBOARD
+========================================
+
+METHOD 1 (Easiest):
+-------------------
+1. Press Windows + E (File Explorer)
+2. Go to folder: frontend
+3. Double-click: index.html
+
+METHOD 2 (Copy-Paste):
+----------------------
+Copy this path and paste in your browser:
+
+file:///C:/Users/prade/OneDrive/Desktop/Revenue Leakage Detection System project/frontend/index.html
+
+METHOD 3 (Right-Click):
+-----------------------
+1. Go to "frontend" folder
+2. Right-click "index.html"
+3. Select "Open with" → Chrome/Edge/Firefox
+
+========================================
+  STEP 2: USE THE SYSTEM
+========================================
+
+Once dashboard opens:
+
+1. Click "Train ML Model" button
+   → Trains the Isolation Forest algorithm
+   → Wait for success notification
+
+2. Click "Run Detection" button
+   → Runs ALL 6 detection methods
+   → Shows breakdown of results
+
+3. Click "AI Insights" button
+   → See detailed analysis
+   → View statistics by method
+   → Get recommendations
+
+========================================
+  THE 6 METHODS YOU'LL SEE
+========================================
+
+Method 1: Unpaid Transactions
+Method 2: Excessive Discounts
+Method 3: Abnormal Amounts (ML)
+Method 4: Duplicate Transactions
+Method 5: High-Risk Customers
+Method 6: Aging Pending Payments
+
+========================================
+  WHAT YOU'LL SEE IN RESULTS
+========================================
+
+Alerts Table will show:
+- Transaction ID
+- Customer name
+- Amount
+- Discount
+- Risk Score
+- Leakage Reason (with method number!)
+- Date
+
+Example reasons:
+✓ "Method 1: Unpaid transaction"
+✓ "Method 2: Excessive discount (35%)"
+✓ "Method 3: Abnormally high amount ($45,000)"
+✓ "Method 4: Duplicate transaction detected"
+✓ "Method 5: High-risk customer (3 unpaid)"
+✓ "Method 6: Aging pending payment (15 days)"
+
+AI Insights will show breakdown:
+✓ Method 1 (Unpaid): X cases
+✓ Method 2 (Discounts): X cases
+✓ Method 3 (ML Abnormal): X cases
+✓ Method 4 (Duplicates): X cases
+✓ Method 5 (High-Risk): X cases
+✓ Method 6 (Aging): X cases
+
+========================================
+  KEYBOARD SHORTCUTS
+========================================
+
+Ctrl + R  = Refresh dashboard
+Ctrl + D  = Run detection
+F12       = Open developer console
+
+========================================
+  TROUBLESHOOTING
+========================================
+
+If dashboard shows errors:
+→ Backend is running (you can see it in terminal)
+→ Just refresh the page (Ctrl + R)
+
+If you need to restart backend:
+→ Close the terminal window
+→ Run: python backend/app.py
+
+========================================
+  FOR EXAMINERS
+========================================
+
+When asked "What methods did you use?":
+
+Answer: "We implemented 6 comprehensive methods:
+1. Unpaid Transactions - Payment status checking
+2. Excessive Discounts - Threshold validation (>20%)
+3. Abnormal Amounts - Machine Learning (Isolation Forest)
+4. Duplicate Transactions - Pattern matching
+5. High-Risk Customers - Behavioral analysis
+6. Aging Pending Payments - Time-based escalation"
+
+Then demonstrate live on the dashboard!
+
+========================================
+  DOCUMENTATION FILES
+========================================
+
+Read these for more details:
+- DETECTION_METHODS.md (Technical details)
+- FOR_EXAMINERS.md (Q&A preparation)
+- IMPLEMENTATION_COMPLETE.md (Summary)
+
+========================================
+
+✅ Backend Status: RUNNING
+✅ Database: Created with 55 transactions
+✅ All 6 Methods: IMPLEMENTED
+✅ Ready to demonstrate!
+
+Now just open the dashboard and enjoy! 🎉

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login System Test</title>
+    <style>
+        body { 
+            font-family: 'Times New Roman', Times, serif; 
+            max-width: 800px; 
+            margin: 20px auto; 
+            padding: 20px; 
+            background: #f5f5f5;
+        }
+        .test-container { 
+            background: white; 
+            padding: 20px; 
+            margin: 20px 0; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border: 2px solid #ddd;
+        }
+        .test-container h2 {
+            color: #2E5BBA;
+            border-bottom: 2px solid #2E5BBA;
+            padding-bottom: 8px;
+        }
+        button { 
+            padding: 12px 20px; 
+            margin: 8px; 
+            cursor: pointer; 
+            border: 2px solid #2E5BBA;
+            border-radius: 5px;
+            background: #2E5BBA;
+            color: white;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+        }
+        button:hover { 
+            background: #1E3A8A; 
+            border-color: #1E3A8A;
+        }
+        .status { 
+            padding: 12px; 
+            margin: 12px 0; 
+            border-radius: 5px; 
+            border: 2px solid;
+        }
+        .success { 
+            background: #d4edda; 
+            color: #155724; 
+            border-color: #c3e6cb;
+        }
+        .error { 
+            background: #f8d7da; 
+            color: #721c24; 
+            border-color: #f5c6cb;
+        }
+        .info { 
+            background: #d1ecf1; 
+            color: #0c5460; 
+            border-color: #bee5eb;
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border-color: #ffeaa7;
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            padding: 8px 16px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .nav-links a:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔐 Revenue Leakage Detection - Login System Test</h1>
+    
+    <div class="test-container">
+        <h2>System Status</h2>
+        <div id="systemStatus" class="status info">Checking system status...</div>
+        <button onclick="checkSystemStatus()">🔄 Refresh System Status</button>
+    </div>
+    
+    <div class="test-grid">
+        <div class="test-container">
+            <h2>Authentication Test</h2>
+            <div id="authStatus" class="status info">Ready to test authentication</div>
+            <button onclick="testLogin('admin', 'admin123')">👑 Test Admin Login</button>
+            <button onclick="testLogin('analyst', 'analyst123')">📊 Test Analyst Login</button>
+            <button onclick="testLogin('viewer', 'viewer123')">👁️ Test Viewer Login</button>
+            <button onclick="testLogin('invalid', 'wrong')">❌ Test Invalid Login</button>
+        </div>
+        
+        <div class="test-container">
+            <h2>Session Management</h2>
+            <div id="sessionStatus" class="status info">No active session</div>
+            <button onclick="checkSession()">📋 Check Session</button>
+            <button onclick="clearSession()">🗑️ Clear Session</button>
+            <button onclick="testRememberMe()">💾 Test Remember Me</button>
+        </div>
+    </div>
+    
+    <div class="test-container">
+        <h2>Navigation Test</h2>
+        <div id="navStatus" class="status info">Test navigation to different pages</div>
+        <div class="nav-links">
+            <a href="http://localhost:8080/" target="_blank">🏠 Home</a>
+            <a href="http://localhost:8080/login.html" target="_blank">🔐 Login Page</a>
+            <a href="http://localhost:8080/dashboard.html" target="_blank">📊 Dashboard</a>
+            <a href="http://localhost:8080/transactions.html" target="_blank">💰 Transactions</a>
+            <a href="http://localhost:8080/alerts.html" target="_blank">🚨 Alerts</a>
+            <a href="http://localhost:8080/customers.html" target="_blank">👥 Customers</a>
+            <a href="http://localhost:8080/ai-insights.html" target="_blank">🤖 AI Insights</a>
+            <a href="http://localhost:8080/dataset.html" target="_blank">📁 Dataset</a>
+        </div>
+    </div>
+    
+    <div class="test-container">
+        <h2>Backend API Test</h2>
+        <div id="apiStatus" class="status info">Ready to test backend API</div>
+        <button onclick="testBackendAPI()">🔌 Test Backend Connection</button>
+        <button onclick="testLoginAPI()">🔐 Test Login API</button>
+        <button onclick="testDashboardAPI()">📊 Test Dashboard API</button>
+    </div>
+
+    <script>
+        // Demo users for testing
+        const DEMO_USERS = {
+            'admin': { password: 'admin123', role: 'Administrator' },
+            'analyst': { password: 'analyst123', role: 'Data Analyst' },
+            'viewer': { password: 'viewer123', role: 'Viewer' }
+        };
+
+        async function checkSystemStatus() {
+            const statusDiv = document.getElementById('systemStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Checking system status...';
+            
+            try {
+                // Test frontend server
+                const frontendResponse = await fetch('http://localhost:8080/');
+                const frontendOK = frontendResponse.ok;
+                
+                // Test backend server
+                const backendResponse = await fetch('http://localhost:8000/');
+                const backendData = await backendResponse.json();
+                const backendOK = backendResponse.ok && backendData.status === 'running';
+                
+                if (frontendOK && backendOK) {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        ✅ System Status: RUNNING<br>
+                        Frontend Server: ✅ http://localhost:8080<br>
+                        Backend API: ✅ http://localhost:8000<br>
+                        API Message: ${backendData.message}
+                    `;
+                } else {
+                    statusDiv.className = 'status warning';
+                    statusDiv.innerHTML = `
+                        ⚠️ System Status: PARTIAL<br>
+                        Frontend Server: ${frontendOK ? '✅' : '❌'} http://localhost:8080<br>
+                        Backend API: ${backendOK ? '✅' : '❌'} http://localhost:8000
+                    `;
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `
+                    ❌ System Status: ERROR<br>
+                    Error: ${error.message}<br>
+                    Make sure both servers are running!
+                `;
+            }
+        }
+
+        async function testLogin(username, password) {
+            const statusDiv = document.getElementById('authStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = `Testing login for ${username}...`;
+            
+            try {
+                // Simulate the login process from login.html
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                const user = DEMO_USERS[username.toLowerCase()];
+                
+                if (!user || user.password !== password) {
+                    throw new Error('Invalid credentials');
+                }
+                
+                // Store session like the real login page does
+                const loginData = {
+                    username: username,
+                    role: user.role,
+                    loginTime: new Date().toISOString(),
+                    rememberMe: false
+                };
+                
+                sessionStorage.setItem('currentUser', JSON.stringify(loginData));
+                
+                statusDiv.className = 'status success';
+                statusDiv.innerHTML = `
+                    ✅ Login Successful!<br>
+                    Username: ${username}<br>
+                    Role: ${user.role}<br>
+                    Session stored in sessionStorage
+                `;
+                
+                // Update session status
+                checkSession();
+                
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `
+                    ❌ Login Failed!<br>
+                    Username: ${username}<br>
+                    Error: ${error.message}
+                `;
+            }
+        }
+
+        function checkSession() {
+            const statusDiv = document.getElementById('sessionStatus');
+            const currentUser = localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser');
+            
+            if (currentUser) {
+                try {
+                    const user = JSON.parse(currentUser);
+                    const loginTime = new Date(user.loginTime).toLocaleString();
+                    const storage = localStorage.getItem('currentUser') ? 'localStorage (persistent)' : 'sessionStorage (temporary)';
+                    
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        ✅ Active Session Found<br>
+                        Username: ${user.username}<br>
+                        Role: ${user.role}<br>
+                        Login Time: ${loginTime}<br>
+                        Storage: ${storage}
+                    `;
+                } catch (e) {
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = '❌ Invalid session data found';
+                }
+            } else {
+                statusDiv.className = 'status info';
+                statusDiv.textContent = 'ℹ️ No active session';
+            }
+        }
+
+        function clearSession() {
+            localStorage.removeItem('currentUser');
+            sessionStorage.removeItem('currentUser');
+            
+            const statusDiv = document.getElementById('sessionStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = '🗑️ Session cleared successfully';
+            
+            const authDiv = document.getElementById('authStatus');
+            authDiv.className = 'status info';
+            authDiv.textContent = 'Ready to test authentication';
+        }
+
+        function testRememberMe() {
+            const statusDiv = document.getElementById('sessionStatus');
+            
+            // Simulate login with remember me
+            const loginData = {
+                username: 'admin',
+                role: 'Administrator',
+                loginTime: new Date().toISOString(),
+                rememberMe: true
+            };
+            
+            localStorage.setItem('currentUser', JSON.stringify(loginData));
+            
+            statusDiv.className = 'status success';
+            statusDiv.innerHTML = `
+                ✅ Remember Me Test<br>
+                Session stored in localStorage (persistent)<br>
+                Will survive browser restart
+            `;
+        }
+
+        async function testBackendAPI() {
+            const statusDiv = document.getElementById('apiStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Testing backend API endpoints...';
+            
+            try {
+                // Test main endpoint
+                const response = await fetch('http://localhost:8000/');
+                const data = await response.json();
+                
+                if (response.ok && data.status === 'running') {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        ✅ Backend API Working<br>
+                        Status: ${data.status}<br>
+                        Message: ${data.message}
+                    `;
+                } else {
+                    throw new Error('Backend not responding correctly');
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `
+                    ❌ Backend API Error<br>
+                    Error: ${error.message}<br>
+                    Make sure backend is running on port 8000
+                `;
+            }
+        }
+
+        async function testLoginAPI() {
+            const statusDiv = document.getElementById('apiStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Testing login API endpoint...';
+            
+            try {
+                const response = await fetch('http://localhost:8000/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: 'admin',
+                        password: 'admin123'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        ✅ Login API Working<br>
+                        Success: ${data.success}<br>
+                        User: ${data.user.username} (${data.user.role})<br>
+                        Permissions: ${data.user.permissions.join(', ')}
+                    `;
+                } else {
+                    throw new Error(data.message || 'Login API failed');
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `
+                    ❌ Login API Error<br>
+                    Error: ${error.message}
+                `;
+            }
+        }
+
+        async function testDashboardAPI() {
+            const statusDiv = document.getElementById('apiStatus');
+            statusDiv.className = 'status info';
+            statusDiv.textContent = 'Testing dashboard API endpoint...';
+            
+            try {
+                const response = await fetch('http://localhost:8000/dashboard-stats');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        ✅ Dashboard API Working<br>
+                        Total Revenue: $${data.total_revenue}<br>
+                        Leakage Count: ${data.leakage_count}<br>
+                        High Risk Count: ${data.high_risk_count}
+                    `;
+                } else {
+                    throw new Error('Dashboard API failed');
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `
+                    ❌ Dashboard API Error<br>
+                    Error: ${error.message}
+                `;
+            }
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            checkSystemStatus();
+            checkSession();
+        };
+    </script>
+</body>
+</html>
